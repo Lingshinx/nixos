@@ -23,7 +23,7 @@ in {
             inherit inputs myLib;
             hostname = host;
           };
-          modules = [(import ./hosts/${host}) ./modules];
+          modules = [(import ./hosts/${host} host) ./modules];
         }
     );
   };

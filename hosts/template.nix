@@ -1,4 +1,4 @@
-home: {
+host: home: {
   lib,
   myLib,
   ...
@@ -17,6 +17,8 @@ in
           groups.${user} = {};
           users.${user}.isNormalUser = true;
         };
+
+        networking.hostName = host;
 
         home-manager.users."${user}" = {
           imports = [userModules.homeModules.default];

@@ -1,5 +1,5 @@
-{
-  imports = [../../system ./hardware (import ../template.nix ./home)];
+host: {
+  imports = [../../system ./hardware (import ../template.nix host ./home)];
 
   system.stateVersion = "26.05";
   features = {
