@@ -28,19 +28,15 @@ with types; {
     };
     toINI = generators.toINI {};
     escape = replaceStrings ["\n"] ["\\n"];
-    fileContent = name: escape (toINI (content name));
-    concatMapAttrsToList = func: attr: concatLists (mapAttrsToList func attr);
+    fileContent = name: (content name) |> toINI |> escape;
+    concatMapAttrsToList = func: attr: attr |> mapAttrsToList func |> concatLists;
   in
-    concatMapAttrsToList
-    (
+    config.users.users
+    |> filterAttrs (name: value: value.face-icon != null)
+    |> concatMapAttrsToList (
       name: value: [
         "f+ /var/lib/AccountsService/users/${name} 0600 root root - ${fileContent name}"
         "L+ /var/lib/AccountsService/icons/${name} - - - - ${value.face-icon}"
       ]
-    )
-    (
-      filterAttrs
-      (name: value: value.face-icon != null)
-      config.users.users
     );
 }

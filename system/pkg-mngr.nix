@@ -20,6 +20,7 @@
       experimental-features = [
         "nix-command"
         "flakes"
+        "pipe-operators"
       ];
       substituters = [
         "https://mirror.sjtu.edu.cn/nix-channels/store"

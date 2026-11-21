@@ -1,6 +1,6 @@
 with builtins; let
   inherit (import ./attr.nix) filterAttrs;
-  list = pred: dir: map (name: "${toString dir}/${name}") (attrNames (filterAttrs pred (readDir dir)));
+  list = pred: dir: readDir dir |> filterAttrs pred |> attrNames |> map (name: "${toString dir}/${name}");
   last = list: elemAt list (length list - 1);
   basename = filename: last (split "/" filename);
   except = exceptions: list (name: type: !(elem name exceptions));
