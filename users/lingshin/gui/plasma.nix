@@ -1,11 +1,12 @@
 {
   pkgs,
   nixos,
+  osConfig,
   lib,
   ...
 }: {
   home.packages = with pkgs.kdePackages;
-    lib.mkIf nixos.config.features.kde.enable
+    lib.mkIf osConfig.features.kde.enable
     [
       kleopatra
       plasma-keyboard
