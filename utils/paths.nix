@@ -8,9 +8,9 @@ let
     __functor = path;
   };
 in rec {
-  outPath = ./.;
+  outPath = ../.;
   __functor = path;
-  users = mkPath ./users;
-  assets = mkPath ./assets;
+  users = mkPath ../users;
+  assets = mkPath ../assets;
   avatars = assets "avatars";
 }
