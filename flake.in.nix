@@ -12,7 +12,7 @@ in {
   outputs = {nixpkgs, ...} @ inputs: let
     inherit (nixpkgs.lib) genAttrs nixosSystem;
     myLib = {
-      paths = import ./paths.nix;
+      paths = import utils/paths.nix;
       fs = import utils/fs.nix;
     };
   in {
