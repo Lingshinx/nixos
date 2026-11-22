@@ -13,10 +13,6 @@
       wayland.enable = true;
       theme = "silent";
       settings.General.DisplayServer = "wayland";
-      silent = {
-        theme = ../assets/sddm-silent-lingshin.conf;
-        extraBackgrounds = [../assets/dust.jpg];
-      };
     };
   };
   programs.niri.enable = true;

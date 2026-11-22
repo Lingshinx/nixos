@@ -11,7 +11,7 @@
     };
     silentSDDM = {
       inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:lingshinx/SilentSDDM/develop";
+      url = "github:lingshinx/SilentSDDM";
     };
   };
   outputs = inputs: (import ./flake.in.nix).outputs inputs;

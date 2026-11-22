@@ -5,7 +5,7 @@ in {
   inputs = with (import utils/fetch.nix); {
     nixpkgs = fetchGithub "NixOS/nixpkgs/nixos-unstable";
     home-manager = fetchFlake "nix-community/home-manager";
-    silentSDDM = fetchFlake "lingshinx/SilentSDDM/develop";
+    silentSDDM = fetchFlake "lingshinx/SilentSDDM";
     plymouth-theme-lagtrain = fetchFlake "lingshinx/plymouth-theme-lagtrain";
   };
 
