@@ -1,5 +1,9 @@
 user: {
-  homeModules.default = {
+  homeModules.default = {pkgs, ...}: {
+    home.packages = with pkgs; [
+      sunshine
+      mumble
+    ];
   };
   nixosModules.default = {myLib, ...}: let
     inherit (myLib) paths;
