@@ -27,11 +27,6 @@
     # tui
     lazygit
 
-    # for fish
-    fzf
-    zoxide
-    starship
-
     socat
 
     nushell
@@ -48,6 +43,11 @@
         };
       };
     };
+
+    fish.enable = true;
+    starship.enable = true;
+    zoxide.enable = true;
+    fzf.enable = true;
 
     direnv = {
       enable = true;
