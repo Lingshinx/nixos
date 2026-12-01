@@ -11,6 +11,7 @@
     localsend
     throne
     neovide
+    qbittorrent
   ];
 
   programs = {
