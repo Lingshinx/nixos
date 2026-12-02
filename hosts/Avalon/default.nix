@@ -1,5 +1,10 @@
 host: {
-  imports = [../../system ./hardware (import ../template.nix host ./home)];
+  imports = [
+    ../../system
+    ./hardware
+    ./keyring.nix
+    (import ../template.nix host ./home)
+  ];
 
   system.stateVersion = "26.05";
   features = {
@@ -9,6 +14,4 @@ host: {
   programs.dux-shell.enable = true;
   programs.dux-shell.systemd.enable = false;
   programs.nix-ld.enable = true;
-
-  security.pam.services.sddm.kwallet.enable = true;
 }

@@ -28,8 +28,6 @@
     lazygit
 
     socat
-
-    nushell
   ];
 
   programs = {
@@ -43,6 +41,9 @@
         };
       };
     };
+
+    nushell.enable = true;
+    starship.enableNushellIntegration = false;
 
     fish.enable = true;
     starship.enable = true;
