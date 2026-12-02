@@ -9,4 +9,6 @@ host: {
   programs.dux-shell.enable = true;
   programs.dux-shell.systemd.enable = false;
   programs.nix-ld.enable = true;
+
+  security.pam.services.sddm.kwallet.enable = true;
 }
