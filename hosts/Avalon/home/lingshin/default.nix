@@ -3,6 +3,7 @@ user: {
     home.packages = with pkgs; [
       sunshine
       mumble
+      spotifast
     ];
   };
   nixosModules.default = {myLib, ...}: let
