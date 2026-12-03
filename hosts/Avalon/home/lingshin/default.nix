@@ -4,6 +4,7 @@ user: {
       sunshine
       mumble
       spotifast
+      umu-launcher
     ];
   };
   nixosModules.default = {myLib, ...}: let
