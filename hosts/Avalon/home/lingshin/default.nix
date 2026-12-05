@@ -5,6 +5,7 @@ user: {
       mumble
       spotifast
       umu-launcher
+      zk
     ];
   };
   nixosModules.default = {myLib, ...}: let
