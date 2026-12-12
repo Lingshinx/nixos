@@ -7,6 +7,7 @@ host: {
   ];
 
   system.stateVersion = "26.05";
+  networking.hostName = host;
   features = {
     kde.enable = true;
   };

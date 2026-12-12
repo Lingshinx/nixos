@@ -1,5 +1,11 @@
-user: {
-  homeModules.default = { pkgs, ... }: {
+user:
+{ pkgs, myLib, ... }:
+let
+  inherit (myLib) paths;
+in
+{
+  imports = [ (import (paths.users user) user) ];
+  home-manager.users."${user}" = {
     home.packages = with pkgs; [
       sunshine
       mumble
@@ -8,16 +14,8 @@ user: {
       zk
     ];
   };
-  nixosModules.default =
-    { myLib, ... }:
-    let
-      inherit (myLib) paths;
-    in
-    {
-      imports = [ (import (paths.users user) user) ];
-      users.users.${user} = {
-        face-icon = paths.avatars user;
-        extraGroups = [ "rtkit" ];
-      };
-    };
+  users.users.${user} = {
+    face-icon = paths.avatars user;
+    extraGroups = [ "rtkit" ];
+  };
 }

@@ -1,37 +1,26 @@
-home:
-{
-  lib,
-  myLib,
-  ...
-}:
-let
-  inherit (lib) mergeAttrsList;
+home: {myLib, ...}: let
   inherit (myLib.fs) basename list;
-  users = basename (list.dirs home);
-in
-mergeAttrsList (
-  map (
-    user:
-    let
-      userModules = import (home + "/${user}") user;
-    in
-    {
-      imports = [ userModules.nixosModules.default ];
+in {
+  imports =
+    list.dirs home
+    |> map (
+      file: let
+        user = basename file;
+      in {
+        imports = [(import file user)];
 
-      users = {
-        groups.${user} = { };
-        users.${user}.isNormalUser = true;
-      };
-
-      home-manager.users."${user}" = {
-        imports = [ userModules.homeModules.default ];
-
-        home = {
-          username = user;
-          homeDirectory = "/home/${user}";
-          stateVersion = "26.05";
+        users = {
+          groups.${user} = {};
+          users.${user}.isNormalUser = true;
         };
-      };
-    }
-  ) users
-)
+
+        home-manager.users."${user}" = {
+          home = {
+            username = user;
+            homeDirectory = "/home/${user}";
+            stateVersion = "26.05";
+          };
+        };
+      }
+    );
+}
