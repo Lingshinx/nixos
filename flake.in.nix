@@ -40,5 +40,6 @@ in
         }
       );
       devShells = forEachSystem (import ./dev-shell);
+      legacyPackages = forEachSystem (pkgs: pkgs);
     };
 }
