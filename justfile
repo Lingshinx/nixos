@@ -1,3 +1,4 @@
+set unstable
 set shell := ["fish", "-c"]
 
 check argu = "" : prebuild
@@ -9,5 +10,7 @@ build argu = "": prebuild
 update: prebuild
   nix flake update --flake (realpath .)
 
+[script]
+[cache(inputs = "flake.in.nix", outputs = "flake.nix")]
 prebuild:
   ./build.fish
