@@ -2,9 +2,10 @@ host: {
   imports = [
     ../../system
     ./hardware
-    (import ../template.nix host ./home)
+    (import ../template.nix ./home)
   ];
   system.stateVersion = "26.05";
+  networking.hostName = host;
   features = {
     kde.enable = true;
     waydroid.enable = true;

@@ -1,4 +1,4 @@
-host: home:
+home:
 {
   lib,
   myLib,
@@ -22,8 +22,6 @@ mergeAttrsList (
         groups.${user} = { };
         users.${user}.isNormalUser = true;
       };
-
-      networking.hostName = host;
 
       home-manager.users."${user}" = {
         imports = [ userModules.homeModules.default ];

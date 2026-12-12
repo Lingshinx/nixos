@@ -3,7 +3,7 @@ host: {
     ../../system
     ./hardware
     ./keyring.nix
-    (import ../template.nix host ./home)
+    (import ../template.nix ./home)
   ];
 
   system.stateVersion = "26.05";
