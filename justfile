@@ -10,6 +10,9 @@ build argu = "": prebuild
 update: prebuild
   nix flake update --flake (realpath .)
 
+format: prebuild
+  @nixfmt **/*.nix
+
 [script]
 [cache(inputs = "flake.in.nix", outputs = "flake.nix")]
 prebuild:

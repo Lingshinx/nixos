@@ -1,7 +1,8 @@
 let
   inherit (import utils/fs.nix) list basename;
   hosts = basename (list.dirs ./hosts);
-in {
+in
+{
   inputs = with (import utils/fetch.nix); {
     nixpkgs = fetchGithub "NixOS/nixpkgs/nixos-unstable";
     home-manager = fetchFlake "nix-community/home-manager";
@@ -9,22 +10,28 @@ in {
     plymouth-theme-lagtrain = fetchFlake "lingshinx/plymouth-theme-lagtrain";
   };
 
-  outputs = {nixpkgs, ...} @ inputs: let
-    inherit (nixpkgs.lib) genAttrs nixosSystem;
-    myLib = {
-      paths = import utils/paths.nix;
-      fs = import utils/fs.nix;
-    };
-  in {
-    nixosConfigurations = genAttrs hosts (
-      host:
+  outputs =
+    { nixpkgs, ... }@inputs:
+    let
+      inherit (nixpkgs.lib) genAttrs nixosSystem;
+      myLib = {
+        paths = import utils/paths.nix;
+        fs = import utils/fs.nix;
+      };
+    in
+    {
+      nixosConfigurations = genAttrs hosts (
+        host:
         nixosSystem {
           specialArgs = {
             inherit inputs myLib;
             hostname = host;
           };
-          modules = [(import ./hosts/${host} host) ./modules];
+          modules = [
+            (import ./hosts/${host} host)
+            ./modules
+          ];
         }
-    );
-  };
+      );
+    };
 }

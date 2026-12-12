@@ -1,5 +1,5 @@
 user: {
-  homeModules.default = {pkgs, ...}: {
+  homeModules.default = { pkgs, ... }: {
     home.packages = with pkgs; [
       sunshine
       mumble
@@ -8,13 +8,16 @@ user: {
       zk
     ];
   };
-  nixosModules.default = {myLib, ...}: let
-    inherit (myLib) paths;
-  in {
-    imports = [(import (paths.users user) user)];
-    users.users.${user} = {
-      face-icon = paths.avatars user;
-      extraGroups = ["rtkit"];
+  nixosModules.default =
+    { myLib, ... }:
+    let
+      inherit (myLib) paths;
+    in
+    {
+      imports = [ (import (paths.users user) user) ];
+      users.users.${user} = {
+        face-icon = paths.avatars user;
+        extraGroups = [ "rtkit" ];
+      };
     };
-  };
 }

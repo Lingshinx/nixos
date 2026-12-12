@@ -2,8 +2,9 @@
   pkgs,
   inputs,
   ...
-}: {
-  imports = [inputs.silentSDDM.nixosModules.default];
+}:
+{
+  imports = [ inputs.silentSDDM.nixosModules.default ];
 
   qt.enable = true;
   services.displayManager = {
@@ -16,5 +17,5 @@
     };
   };
   programs.niri.enable = true;
-  environment.systemPackages = [pkgs.xwayland-satellite];
+  environment.systemPackages = [ pkgs.xwayland-satellite ];
 }

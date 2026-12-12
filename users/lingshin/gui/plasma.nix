@@ -4,10 +4,11 @@
   osConfig,
   lib,
   ...
-}: {
-  home.packages = with pkgs.kdePackages;
-    lib.mkIf osConfig.features.kde.enable
-    [
+}:
+{
+  home.packages =
+    with pkgs.kdePackages;
+    lib.mkIf osConfig.features.kde.enable [
       kleopatra
       plasma-keyboard
       qtvirtualkeyboard

@@ -1,5 +1,9 @@
 host: {
-  imports = [../../system ./hardware (import ../template.nix host ./home)];
+  imports = [
+    ../../system
+    ./hardware
+    (import ../template.nix host ./home)
+  ];
   system.stateVersion = "26.05";
   features = {
     kde.enable = true;

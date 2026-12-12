@@ -1,6 +1,8 @@
-with builtins; {
-  merge = foldl' (a: b: a // b) {};
-  filterAttrs = f: xs:
+with builtins;
+{
+  merge = foldl' (a: b: a // b) { };
+  filterAttrs =
+    f: xs:
     (attrNames xs)
     |> map (name: {
       inherit name;

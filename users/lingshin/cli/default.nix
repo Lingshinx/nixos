@@ -2,7 +2,8 @@
   pkgs,
   myLib,
   ...
-}: {
+}:
+{
   imports = myLib.fs.list.exceptDefault ./.;
 
   home.packages = with pkgs; [

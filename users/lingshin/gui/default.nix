@@ -2,7 +2,8 @@
   pkgs,
   myLib,
   ...
-}: {
+}:
+{
   imports = myLib.fs.list.exceptDefault ./.;
 
   home.packages = with pkgs; [
@@ -17,12 +18,15 @@
   programs = {
     firefox = {
       enable = true;
-      languagePacks = ["zh-CN"];
+      languagePacks = [ "zh-CN" ];
     };
 
     mpv = {
       enable = true;
-      scripts = with pkgs.mpvScripts; [modernx thumbfast];
+      scripts = with pkgs.mpvScripts; [
+        modernx
+        thumbfast
+      ];
     };
   };
 }

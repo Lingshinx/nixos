@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   home.language.base = "zh_CN.UTF-8";
   i18n.inputMethod = {
     enable = true;

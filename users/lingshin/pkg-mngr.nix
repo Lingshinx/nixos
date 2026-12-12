@@ -1,6 +1,8 @@
-{config, ...}: let
+{ config, ... }:
+let
   path = "${config.xdg.configHome}/nixos";
-in {
+in
+{
   nix.registry.nixos.to = {
     type = "path";
     inherit path;

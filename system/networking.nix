@@ -1,4 +1,4 @@
-{hostname, ...}: {
+{ hostname, ... }: {
   networking = {
     networkmanager.enable = true;
     firewall.enable = false;
