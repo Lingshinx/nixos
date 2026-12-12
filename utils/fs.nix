@@ -1,6 +1,18 @@
-with builtins;
 let
+  inherit (builtins)
+    readDir
+    attrNames
+    length
+    split
+    elem
+    elemAt
+    listToAttrs
+    isString
+    isList
+    typeof
+    ;
   inherit (import ./attr.nix) filterAttrs;
+  inherit (import ./str.nix) removeSuffix;
   list =
     pred: dir:
     readDir dir
@@ -10,15 +22,24 @@ let
   last = list: elemAt list (length list - 1);
   basename = filename: last (split "/" filename);
   except = exceptions: list (name: type: !(elem name exceptions));
+  mapImport =
+    f: list:
+    list
+    |> map (file: {
+      name = basename file |> removeSuffix ".nix";
+      value = import file |> f;
+    })
+    |> listToAttrs;
 in
 {
   list = {
     all = list (name: type: type == "regular" || type == "directory");
     files = list (name: type: type == "regular");
     dirs = list (name: type: type == "directory");
-    except = except;
+    inherit except;
     exceptDefault = except [ "default.nix" ];
   };
+  inherit mapImport;
   basename =
     filename:
     if isString filename then
