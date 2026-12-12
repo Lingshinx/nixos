@@ -10,6 +10,8 @@ host: {
   networking.hostName = host;
   features = {
     kde.enable = true;
+    agents.fatima.enable = true;
+    agents.fatima.ministers = [ "lingshin" ];
   };
   programs.steam.enable = true;
   programs.dux-shell.enable = true;
