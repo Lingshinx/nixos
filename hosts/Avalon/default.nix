@@ -13,6 +13,11 @@
     agents.fatima.ministers = [ "lingshin" ];
     nixpkgs.enable = true;
   };
+  services.forgejo.enable = true;
+  services.forgejo.settings = {
+    server.DOMAIN = "avalon.napoleon-larch.ts.net";
+    webhook.ALLOWED_HOST_LIST = "external, 127.0.0.1";
+  };
   programs.steam.enable = true;
   programs.dux-shell.enable = true;
   programs.dux-shell.systemd.enable = false;
