@@ -12,6 +12,7 @@ host: {
     kde.enable = true;
     agents.fatima.enable = true;
     agents.fatima.ministers = [ "lingshin" ];
+    nixpkgs.enable = true;
   };
   programs.steam.enable = true;
   programs.dux-shell.enable = true;
