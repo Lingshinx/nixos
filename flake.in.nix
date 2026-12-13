@@ -1,6 +1,5 @@
 let
-  inherit (import utils/fs.nix) list basename;
-  hosts = basename (list.dirs ./hosts);
+  inherit (import utils/fs.nix) mapName list;
 in
 {
   inputs = with (import utils/fetch.nix); {
@@ -26,19 +25,24 @@ in
       };
     in
     {
-      nixosConfigurations = genAttrs hosts (
-        host:
-        nixosSystem {
-          specialArgs = {
-            inherit inputs myLib;
-            hostname = host;
-          };
-          modules = [
-            (import ./hosts/${host} host)
-            ./modules
-          ];
-        }
-      );
+      nixosConfigurations =
+        list.dirs ./hosts
+        |> mapName (
+          host: dir:
+          nixosSystem {
+            specialArgs = {
+              inherit inputs myLib;
+              hostname = host;
+            };
+            modules = [
+              dir
+              ./modules
+              {
+                networking.hostName = host;
+              }
+            ];
+          }
+        );
       devShells = forEachSystem (import ./dev-shell);
       legacyPackages = forEachSystem (pkgs: pkgs);
     };

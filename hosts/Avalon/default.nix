@@ -1,4 +1,4 @@
-host: {
+{
   imports = [
     ../../system
     ./hardware
@@ -7,7 +7,6 @@ host: {
   ];
 
   system.stateVersion = "26.05";
-  networking.hostName = host;
   features = {
     kde.enable = true;
     agents.fatima.enable = true;

@@ -22,14 +22,15 @@ let
   last = list: elemAt list (length list - 1);
   basename = filename: last (split "/" filename);
   except = exceptions: list (name: type: !(elem name exceptions));
-  mapImport =
+  mapName =
     f: list:
     list
-    |> map (file: {
+    |> map (file: rec {
       name = basename file |> removeSuffix ".nix";
-      value = import file |> f;
+      value = f name file;
     })
     |> listToAttrs;
+  mapImport = f: list: mapName (_: file: import file |> f) list;
 in
 {
   list = {
@@ -39,7 +40,7 @@ in
     inherit except;
     exceptDefault = except [ "default.nix" ];
   };
-  inherit mapImport;
+  inherit mapImport mapName;
   basename =
     filename:
     if isString filename then
