@@ -1,18 +1,13 @@
 {
   pkgs,
-  inputs,
   ...
 }:
-let
-  system = pkgs.stdenv.hostPlatform.system;
-  plymouth-theme-inputs = inputs.plymouth-theme-lagtrain.packages.${system}.default;
-in
 {
   boot = {
     plymouth = {
       enable = true;
       theme = "lagtrain";
-      themePackages = [ plymouth-theme-inputs ];
+      themePackages = [ pkgs.plymouth-lagtrain-theme ];
     };
 
     kernelPackages = pkgs.linuxPackages_latest;

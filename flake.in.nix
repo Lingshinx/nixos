@@ -10,7 +10,13 @@ in
   };
 
   outputs =
-    { nixpkgs, ... }@inputs:
+    {
+      nixpkgs,
+      home-manager,
+      silentSDDM,
+      plymouth-theme-lagtrain,
+      ...
+    }@inputs:
     let
       inherit (nixpkgs.lib) genAttrs nixosSystem;
       supportedSystems = [
@@ -36,8 +42,13 @@ in
             };
             modules = [
               dir
+              home-manager.nixosModules.home-manager
+              silentSDDM.nixosModules.default
               ./modules
               {
+                nixpkgs.overlays = [
+                  plymouth-theme-lagtrain.overlays.default
+                ];
                 networking.hostName = host;
               }
             ];
