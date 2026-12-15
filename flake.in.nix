@@ -29,6 +29,10 @@ in
         paths = import utils/paths.nix;
         fs = import utils/fs.nix;
       };
+      overlayMap = import ./overlays;
+      overlays = overlayMap // {
+        default = nixpkgs.lib.composeManyExtensions (builtins.attrValues overlayMap);
+      };
     in
     {
       nixosConfigurations =
@@ -47,6 +51,7 @@ in
               ./modules
               {
                 nixpkgs.overlays = [
+                  overlays.default
                   plymouth-theme-lagtrain.overlays.default
                 ];
                 networking.hostName = host;
@@ -55,6 +60,7 @@ in
           }
         );
       devShells = forEachSystem (import ./dev-shell);
+      overlays = overlays;
       legacyPackages = forEachSystem (pkgs: pkgs);
     };
 }
