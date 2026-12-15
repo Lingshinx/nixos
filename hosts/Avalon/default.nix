@@ -16,7 +16,7 @@
   services.forgejo.enable = true;
   services.forgejo.settings = {
     server.DOMAIN = "avalon.napoleon-larch.ts.net";
-    webhook.ALLOWED_HOST_LIST = "external, 127.0.0.1";
+    webhook.ALLOWED_HOST_LIST = "external, 127.0.0.1, yoroizuka.napoleon-larch.ts.net";
   };
   programs.steam.enable = true;
   programs.dux-shell.enable = true;
