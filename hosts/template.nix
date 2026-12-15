@@ -1,7 +1,7 @@
 home:
 { myLib, ... }:
 let
-  inherit (myLib.fs) basename list;
+  inherit (myLib.fs) list;
 in
 {
   imports =
@@ -9,7 +9,7 @@ in
     |> map (
       file:
       let
-        user = basename file;
+        user = baseNameOf file;
       in
       { config, lib, ... }: {
         imports = [ (import file user) ];

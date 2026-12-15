@@ -2,10 +2,7 @@ let
   inherit (builtins)
     readDir
     attrNames
-    length
-    split
     elem
-    elemAt
     listToAttrs
     isString
     isList
@@ -19,14 +16,12 @@ let
     |> filterAttrs pred
     |> attrNames
     |> map (name: "${toString dir}/${name}");
-  last = list: elemAt list (length list - 1);
-  basename = filename: last (split "/" filename);
   except = exceptions: list (name: type: !(elem name exceptions));
   mapName =
     f: list:
     list
     |> map (file: rec {
-      name = basename file |> removeSuffix ".nix";
+      name = baseNameOf file |> removeSuffix ".nix";
       value = f name file;
     })
     |> listToAttrs;
@@ -41,12 +36,12 @@ in
     exceptDefault = except [ "default.nix" ];
   };
   inherit mapImport mapName;
-  basename =
+  baseNameOf =
     filename:
     if isString filename then
-      basename filename
+      baseNameOf filename
     else if isList filename then
-      map basename filename
+      map baseNameOf filename
     else
-      throw "function basename applied to ${typeof filename}";
+      throw "function baseNameOf applied to ${typeof filename}";
 }
