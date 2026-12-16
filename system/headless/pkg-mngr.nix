@@ -17,7 +17,6 @@
     };
     nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     settings = {
-      sandbox = false;
       trusted-users = [ "@sudo" ];
       experimental-features = [
         "nix-command"
