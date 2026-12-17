@@ -6,7 +6,6 @@
     (import ../template.nix ./home)
   ];
 
-  system.stateVersion = "26.05";
   features = {
     kde.enable = true;
     agents.fatima.enable = true;

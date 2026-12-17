@@ -55,6 +55,7 @@ in
                   plymouth-theme-lagtrain.overlays.default
                 ];
                 networking.hostName = host;
+                system.stateVersion = "26.05";
               }
             ];
           }
