@@ -12,7 +12,7 @@
 
     kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [
-      "quite"
+      "quiet"
       "splash"
       "plymouth.use-simpledrm"
     ];
