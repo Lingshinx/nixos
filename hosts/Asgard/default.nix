@@ -2,6 +2,7 @@
   imports = [
     ../../system/headless
     ./hardware
+    (import ../template.nix ./home)
   ];
 
   features = {
