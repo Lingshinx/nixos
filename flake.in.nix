@@ -19,12 +19,6 @@ in
     }@inputs:
     let
       inherit (nixpkgs.lib) genAttrs nixosSystem;
-      supportedSystems = [
-        "x86_64-linux"
-        "aarch64-linux"
-        "aarch64-darwin"
-      ];
-      forEachSystem = f: genAttrs supportedSystems (system: f (import nixpkgs { inherit system; }));
       myLib = {
         paths = import utils/paths.nix;
         fs = import utils/fs.nix;
@@ -33,6 +27,22 @@ in
       overlays = overlayMap // {
         default = nixpkgs.lib.composeManyExtensions (builtins.attrValues overlayMap);
       };
+      supportedSystems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
+      ];
+      forEachSystem =
+        f:
+        genAttrs supportedSystems (
+          system:
+          f (
+            import nixpkgs {
+              inherit system;
+              overlays = [ overlays.default ];
+            }
+          )
+        );
     in
     {
       nixosConfigurations =
