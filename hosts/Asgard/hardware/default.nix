@@ -9,7 +9,7 @@
 }:
 {
   imports = [
-    ./filesystem.nix
+    ./disko.nix
     "${modulesPath}/installer/scan/not-detected.nix"
   ];
 
