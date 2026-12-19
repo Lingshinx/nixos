@@ -3,7 +3,6 @@
     ../../system
     ./hardware
     ./keyring.nix
-    ./forgejo.nix
     (import ../template.nix ./home)
   ];
 
@@ -13,6 +12,7 @@
     agents.fatima.ministers = [ "lingshin" ];
     nixpkgs.enable = true;
   };
+  services.forgejo.enable = true;
   programs.steam.enable = true;
   programs.dux-shell.enable = true;
   programs.dux-shell.systemd.enable = false;
