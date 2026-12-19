@@ -5,6 +5,7 @@ in
   inputs = with (import utils/fetch.nix); {
     nixpkgs = fetchGithub "NixOS/nixpkgs/nixos-unstable";
     home-manager = fetchFlake "nix-community/home-manager";
+    disko = fetchFlake "nix-community/disko";
     silentSDDM = fetchFlake "lingshinx/SilentSDDM";
     plymouth-theme-lagtrain = fetchFlake "lingshinx/plymouth-theme-lagtrain";
   };
@@ -13,6 +14,7 @@ in
     {
       nixpkgs,
       home-manager,
+      disko,
       silentSDDM,
       plymouth-theme-lagtrain,
       ...
@@ -56,6 +58,7 @@ in
             };
             modules = [
               dir
+              disko.nixosModules.disko
               home-manager.nixosModules.home-manager
               silentSDDM.nixosModules.default
               ./modules
