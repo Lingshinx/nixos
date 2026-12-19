@@ -13,8 +13,10 @@ in
     home.packages = with pkgs; [
       moonlight
       mumble
+      sparkle
     ];
   };
+  features.mihomo.enable = true;
   users.users.${user} = {
     face-icon = paths.avatars user;
     extraGroups = [ "rtkit" ];
