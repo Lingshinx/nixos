@@ -8,11 +8,13 @@ in
     disko = fetchFlake "nix-community/disko";
     silentSDDM = fetchFlake "lingshinx/SilentSDDM";
     plymouth-theme-lagtrain = fetchFlake "lingshinx/plymouth-theme-lagtrain";
+    lix.url = "https://git.lix.systems/lix-project/lix/archive/main.tar.gz";
   };
 
   outputs =
     {
       nixpkgs,
+      lix,
       home-manager,
       disko,
       silentSDDM,
@@ -61,6 +63,7 @@ in
               disko.nixosModules.disko
               home-manager.nixosModules.home-manager
               silentSDDM.nixosModules.default
+              lix.nixosModules.default
               ./modules
               {
                 nixpkgs.overlays = [
