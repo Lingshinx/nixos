@@ -1,4 +1,5 @@
 {
+  services.btrfs.autoScrub.enable = true;
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/NixOS";

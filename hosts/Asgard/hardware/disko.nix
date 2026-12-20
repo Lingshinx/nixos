@@ -1,4 +1,5 @@
 {
+  services.btrfs.autoScrub.enable = true;
   disko.devices = {
     disk = {
       main = {
