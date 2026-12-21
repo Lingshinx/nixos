@@ -3,8 +3,7 @@
   config,
   lib,
   ...
-}:
-{
+}: {
   options.features.mihomo.enable = lib.mkEnableOption "allow mihomo TUN";
   config = lib.mkIf config.features.mihomo.enable {
     security.wrappers.mihomo = {

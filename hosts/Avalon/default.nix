@@ -9,7 +9,7 @@
   features = {
     kde.enable = true;
     agents.fatima.enable = true;
-    agents.fatima.ministers = [ "lingshin" ];
+    agents.fatima.ministers = ["lingshin"];
     nixpkgs.enable = true;
   };
   services.forgejo.enable = true;

@@ -1,13 +1,11 @@
 let
-  fetchGithubWith =
-    attr: repo:
+  fetchGithubWith = attr: repo:
     {
       url = "github:" + repo;
     }
     // attr;
-in
-{
-  fetchGithub = fetchGithubWith { };
+in {
+  fetchGithub = fetchGithubWith {};
   fetchFlake = fetchGithubWith {
     inputs.nixpkgs.follows = "nixpkgs";
   };

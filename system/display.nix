@@ -1,9 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-{
-
+{pkgs, ...}: {
   qt.enable = true;
   services.displayManager = {
     defaultSession = "niri";
@@ -15,5 +10,5 @@
     };
   };
   programs.niri.enable = true;
-  environment.systemPackages = [ pkgs.xwayland-satellite ];
+  environment.systemPackages = [pkgs.xwayland-satellite];
 }

@@ -2,12 +2,10 @@
   config,
   lib,
   ...
-}:
-let
+}: let
   cfg = config.services.forgejo;
   inherit (cfg) settings;
-in
-{
+in {
   config = lib.mkIf cfg.enable {
     services.forgejo.settings = {
       server.DOMAIN = "avalon.napoleon-larch.ts.net";

@@ -3,8 +3,7 @@
   lib,
   config,
   ...
-}:
-let
+}: let
   myPlasma =
     pkgs.writeTextFile {
       name = "my-plasma-session.desktop";
@@ -17,10 +16,9 @@ let
       '';
     }
     // {
-      providedSessions = [ "plasma-lingshin" ];
+      providedSessions = ["plasma-lingshin"];
     };
-in
-{
+in {
   options = {
     features.kde = {
       enable = lib.mkEnableOption "Whether to enable KDE plasma 6";
@@ -37,8 +35,7 @@ in
       enableQt5Integration = false;
     };
 
-    environment.etc."xdg/menus/applications.menu".source =
-      "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+    environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
     environment.plasma6 = {
       excludePackages = with pkgs.kdePackages; [
         plasma-browser-integration

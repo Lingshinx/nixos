@@ -7,8 +7,7 @@ let
     outPath = root;
     __functor = path;
   };
-in
-rec {
+in rec {
   outPath = ../.;
   __functor = path;
   users = mkPath ../users;

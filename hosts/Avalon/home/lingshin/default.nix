@@ -1,10 +1,11 @@
-user:
-{ pkgs, myLib, ... }:
-let
+user: {
+  pkgs,
+  myLib,
+  ...
+}: let
   inherit (myLib) paths;
-in
-{
-  imports = [ (import (paths.users user) user) ];
+in {
+  imports = [(import (paths.users user) user)];
   home-manager.users."${user}" = {
     home.packages = with pkgs; [
       sunshine
@@ -18,6 +19,6 @@ in
   features.mihomo.enable = true;
   users.users.${user} = {
     face-icon = paths.avatars user;
-    extraGroups = [ "rtkit" ];
+    extraGroups = ["rtkit"];
   };
 }

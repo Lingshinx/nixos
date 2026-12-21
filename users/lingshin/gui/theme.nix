@@ -2,8 +2,7 @@
   pkgs,
   config,
   ...
-}:
-{
+}: {
   home.packages = with pkgs; [
     kdePackages.qt6ct
     whitesur-kde

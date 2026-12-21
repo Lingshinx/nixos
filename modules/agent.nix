@@ -3,9 +3,9 @@
   lib,
   config,
   ...
-}:
-let
-  inherit (lib)
+}: let
+  inherit
+    (lib)
     mkEnableOption
     mkOption
     types
@@ -14,21 +14,21 @@ let
     mapAttrsToList
     concatLists
     ;
-  inherit (types)
+  inherit
+    (types)
     listOf
     str
     attrsOf
     submodule
     ;
   enabledAgents = filterAttrs (_: cfg: cfg.enable) config.features.agents;
-in
-{
+in {
   options.features.agents = mkOption {
-    default = { };
+    default = {};
     description = "Enabled AI agent user accounts.";
     type = attrsOf (
       submodule (
-        { name, ... }: {
+        {name, ...}: {
           options = {
             enable = mkEnableOption "agent ${name}";
             home = mkOption {
@@ -38,7 +38,7 @@ in
             };
             ministers = mkOption {
               type = listOf str;
-              default = [ ];
+              default = [];
               description = "extra members in agent groups";
             };
           };

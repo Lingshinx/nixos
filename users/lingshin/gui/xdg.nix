@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   xdg.portal = rec {
     enable = true;
     xdgOpenUsePortal = true;

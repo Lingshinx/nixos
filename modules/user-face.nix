@@ -5,12 +5,11 @@
 }:
 with builtins;
 with lib;
-with types;
-{
+with types; {
   options.users.users = mkOption {
     type = attrsOf (
       submodule (
-        { ... }: {
+        {...}: {
           options.face-icon = mkOption {
             type = nullOr path;
             default = null;
@@ -23,19 +22,17 @@ with types;
     );
   };
 
-  config.systemd.tmpfiles.rules =
-    with attrsets;
-    let
-      content = name: {
-        User = {
-          Icon = "/var/lib/AccountsService/icons/${name}";
-        };
+  config.systemd.tmpfiles.rules = with attrsets; let
+    content = name: {
+      User = {
+        Icon = "/var/lib/AccountsService/icons/${name}";
       };
-      toINI = generators.toINI { };
-      escape = replaceStrings [ "\n" ] [ "\\n" ];
-      fileContent = name: (content name) |> toINI |> escape;
-      concatMapAttrsToList = func: attr: attr |> mapAttrsToList func |> concatLists;
-    in
+    };
+    toINI = generators.toINI {};
+    escape = replaceStrings ["\n"] ["\\n"];
+    fileContent = name: (content name) |> toINI |> escape;
+    concatMapAttrsToList = func: attr: attr |> mapAttrsToList func |> concatLists;
+  in
     config.users.users
     |> filterAttrs (name: value: value.face-icon != null)
     |> concatMapAttrsToList (

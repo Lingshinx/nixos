@@ -4,10 +4,8 @@
   osConfig,
   lib,
   ...
-}:
-{
-  home.packages =
-    with pkgs.kdePackages;
+}: {
+  home.packages = with pkgs.kdePackages;
     lib.mkIf osConfig.features.kde.enable [
       kleopatra
       plasma-keyboard
