@@ -7,8 +7,7 @@ home: {
   outputs = (import ../flake.in.nix).outputs inputs;
 in {
   imports =
-    outputs.homeModules
-    ++ list.dirs home
+    list.dirs home
     |> map (
       file: let
         user = baseNameOf file;
@@ -26,6 +25,7 @@ in {
             };
 
             home-manager.users."${user}" = {
+              imports = outputs.homeModules;
               home = {
                 username = user;
                 homeDirectory = "/home/${user}";

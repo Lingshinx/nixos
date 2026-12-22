@@ -54,5 +54,8 @@
       enable = true;
       nix-direnv.enable = true;
     };
+
+    nix-index.package = pkgs.nix-index-with-small-db;
+    nix-index-database.comma.enable = true;
   };
 }
