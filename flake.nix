@@ -1,5 +1,9 @@
 {
   inputs = {
+    colmena = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/colmena";
+    };
     disko = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/disko";

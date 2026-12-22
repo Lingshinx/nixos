@@ -7,6 +7,7 @@
     plymouth-theme-lagtrain = fetchFlake "lingshinx/plymouth-theme-lagtrain";
     nix-index-database = fetchFlake "nix-community/nix-index-database";
     sops-nix = fetchFlake "Mic92/sops-nix";
+    colmena = fetchFlake "nix-community/colmena";
   };
 
   outputs = {
