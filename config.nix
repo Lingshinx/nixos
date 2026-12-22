@@ -1,8 +1,8 @@
 let
   inherit (import utils/fs.nix) mapName list;
 in
-  flake: {nixpkgs, ...} @ inputs: let
-    outputs = flake inputs;
+  {nixpkgs, ...} @ inputs: let
+    outputs = (import ./flake.in.nix).outputs inputs;
     inherit (nixpkgs.lib) genAttrs nixosSystem;
     myLib = {
       paths = import utils/paths.nix;
@@ -53,7 +53,7 @@ in
                   system.stateVersion = "26.05";
                 }
               ]
-              ++ outputs.modules;
+              ++ outputs.nixosModules;
           }
       );
     devShells = forEachSystem (import ./dev-shell);

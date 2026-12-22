@@ -19,5 +19,5 @@
       url = "github:lingshinx/SilentSDDM";
     };
   };
-  outputs = inputs: import ./config.nix (import ./flake.in.nix).outputs inputs;
+  outputs = inputs: import ./config.nix inputs;
 }

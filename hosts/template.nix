@@ -1,8 +1,14 @@
-home: {myLib, ...}: let
+home: {
+  myLib,
+  inputs,
+  ...
+}: let
   inherit (myLib.fs) list;
+  outputs = (import ../flake.in.nix).outputs inputs;
 in {
   imports =
-    list.dirs home
+    outputs.homeModules
+    ++ list.dirs home
     |> map (
       file: let
         user = baseNameOf file;

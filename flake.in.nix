@@ -16,11 +16,13 @@
     plymouth-theme-lagtrain,
     ...
   }: {
-    modules = [
+    nixosModules = [
       disko.nixosModules.disko
       home-manager.nixosModules.home-manager
       silentSDDM.nixosModules.default
       lix.nixosModules.default
+    ];
+    homeModules = [
     ];
     overlays = [
       plymouth-theme-lagtrain.overlays.default
