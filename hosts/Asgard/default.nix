@@ -11,6 +11,7 @@
     nixpkgs.enable = true;
   };
   services.forgejo.enable = true;
+  services.caddy.enable = true;
   programs.nix-ld.enable = true;
   services.logind.settings.Login = {
     HandleLidSwitchExternalPower = "ignore";
