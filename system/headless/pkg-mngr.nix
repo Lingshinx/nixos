@@ -1,11 +1,11 @@
 {
   pkgs,
   inputs,
+  config,
   ...
 }: {
   nixpkgs.config.allowUnfree = true;
   nix = {
-    package = pkgs.nix;
     gc = {
       automatic = true;
       dates = "weekly";
@@ -20,7 +20,11 @@
       experimental-features = [
         "nix-command"
         "flakes"
-        "pipe-operator"
+        (
+          if config.features.lix.enable
+          then "pipe-operator"
+          else "pipe-operators"
+        )
       ];
       substituters = [
         "https://mirror.sjtu.edu.cn/nix-channels/store"

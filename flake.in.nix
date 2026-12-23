@@ -6,11 +6,9 @@
     silentSDDM = fetchFlake "lingshinx/SilentSDDM";
     plymouth-theme-lagtrain = fetchFlake "lingshinx/plymouth-theme-lagtrain";
     nix-index-database = fetchFlake "nix-community/nix-index-database";
-    lix.url = "https://git.lix.systems/lix-project/lix/archive/main.tar.gz";
   };
 
   outputs = {
-    lix,
     home-manager,
     disko,
     silentSDDM,
@@ -22,7 +20,6 @@
       disko.nixosModules.disko
       home-manager.nixosModules.home-manager
       silentSDDM.nixosModules.default
-      lix.nixosModules.default
     ];
     homeModules = [
       nix-index-database.homeModules.default
