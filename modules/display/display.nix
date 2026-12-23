@@ -1,7 +1,11 @@
-{pkgs, ...}: {
+{
+  config,
+  lib,
+  ...
+}:
+lib.mkIf (!config.features.isHeadless) {
   qt.enable = true;
   services.displayManager = {
-    defaultSession = "niri";
     sddm = {
       enable = true;
       wayland.enable = true;
@@ -9,6 +13,4 @@
       settings.General.DisplayServer = "wayland";
     };
   };
-  programs.niri.enable = true;
-  environment.systemPackages = [pkgs.xwayland-satellite];
 }

@@ -26,6 +26,7 @@ in {
     };
   };
   config = lib.mkIf config.features.kde.enable {
+    services.displayManager.defaultSession = lib.mkDefault "plasma";
     services.displayManager.sessionPackages = lib.mkIf config.features.kde.my-plasma-session [
       myPlasma
     ];

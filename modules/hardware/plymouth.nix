@@ -1,5 +1,10 @@
-{pkgs, ...}: {
-  boot = {
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}: {
+  boot = lib.mkIf (!config.features.isHeadless) {
     plymouth = {
       enable = true;
       theme = "lagtrain";

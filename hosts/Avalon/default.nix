@@ -1,6 +1,5 @@
 {
   imports = [
-    ../../system
     ./hardware
     ./keyring.nix
     (import ../template.nix ./home)

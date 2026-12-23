@@ -12,6 +12,5 @@
     gcc
     neovim
     git
-    fish
   ];
 }

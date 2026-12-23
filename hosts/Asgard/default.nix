@@ -1,6 +1,5 @@
 {
   imports = [
-    ../../system/headless
     ./hardware
     (import ../template.nix ./home)
   ];
@@ -9,6 +8,7 @@
     agents.fatima.enable = true;
     agents.fatima.ministers = ["lingshin"];
     nixpkgs.enable = true;
+    isHeadless = true;
   };
   services.forgejo.enable = true;
   services.caddy.enable = true;

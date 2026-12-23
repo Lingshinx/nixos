@@ -1,6 +1,5 @@
 {
   imports = [
-    ../../system
     ./hardware
     (import ../template.nix ./home)
   ];
