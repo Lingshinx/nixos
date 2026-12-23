@@ -6,6 +6,7 @@
     silentSDDM = fetchFlake "lingshinx/SilentSDDM";
     plymouth-theme-lagtrain = fetchFlake "lingshinx/plymouth-theme-lagtrain";
     nix-index-database = fetchFlake "nix-community/nix-index-database";
+    sops-nix = fetchFlake "Mic92/sops-nix";
   };
 
   outputs = {
@@ -13,6 +14,7 @@
     disko,
     silentSDDM,
     plymouth-theme-lagtrain,
+    sops-nix,
     nix-index-database,
     ...
   }: {
@@ -20,6 +22,7 @@
       disko.nixosModules.disko
       home-manager.nixosModules.home-manager
       silentSDDM.nixosModules.default
+      sops-nix.nixosModules.sops
     ];
     homeModules = [
       nix-index-database.homeModules.default

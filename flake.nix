@@ -21,6 +21,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:lingshinx/SilentSDDM";
     };
+    sops-nix = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:Mic92/sops-nix";
+    };
   };
   outputs = inputs: import ./config.nix inputs;
 }

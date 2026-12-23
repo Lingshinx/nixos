@@ -155,7 +155,8 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs",
         "plymouth-theme-lagtrain": "plymouth-theme-lagtrain",
-        "silentSDDM": "silentSDDM"
+        "silentSDDM": "silentSDDM",
+        "sops-nix": "sops-nix"
       }
     },
     "silentSDDM": {
@@ -176,6 +177,26 @@
       "original": {
         "owner": "lingshinx",
         "repo": "SilentSDDM",
+        "type": "github"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796704025,
+        "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
         "type": "github"
       }
     },
