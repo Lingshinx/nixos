@@ -29,7 +29,7 @@ in {
               home = {
                 username = user;
                 homeDirectory = "/home/${user}";
-                stateVersion = "26.05";
+                stateVersion = "26.11";
               };
             };
           };
