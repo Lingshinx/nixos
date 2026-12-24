@@ -33,7 +33,7 @@ in {
             enable = mkEnableOption "agent ${name}";
             home = mkOption {
               type = str;
-              default = "/var/lib/${name}";
+              default = "/var/lib/agents/${name}";
               description = "Home directory for agent ${name}.";
             };
             ministers = mkOption {
