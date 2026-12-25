@@ -9,5 +9,5 @@
   };
   programs.steam.enable = true;
   programs.dux-shell.enable = true;
-  services.hardware.bolt.enable = true;
+  programs.dux-shell.systemd.enable = false;
 }
