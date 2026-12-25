@@ -13,12 +13,7 @@ in
       paths = import utils/paths.nix;
       fs = import utils/fs.nix;
     };
-    overlayMap = import ./overlays;
-    overlays =
-      overlayMap
-      // {
-        default = nixpkgs.lib.composeManyExtensions (builtins.attrValues overlayMap);
-      };
+    overlays = import ./overlays;
     supportedSystems = [
       "x86_64-linux"
       "aarch64-linux"
@@ -36,7 +31,7 @@ in
       );
   in {
     devShells = forEachSystem (import ./dev-shell);
-    overlays = overlays;
+    inherit overlays;
     legacyPackages = forEachSystem (pkgs: pkgs);
     formatter = forEachSystem (pkgs: pkgs.alejandra);
     nixosConfigurations =
