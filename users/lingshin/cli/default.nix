@@ -13,9 +13,6 @@
     gomi # rm
     dust # du
     delta # diff
-
-    jujutsu # git
-
     lazygit
   ];
 
