@@ -18,4 +18,8 @@ user: {
       ];
     };
   };
+  security.pam.services.sddm.kwallet = {
+    enable = true;
+    forceRun = true;
+  };
 }
