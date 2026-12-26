@@ -8,7 +8,6 @@
   home.packages = with pkgs; [
     # base utils
     eza # ls
-    bat # cat
     fd # find
     ripgrep # grep
     choose # cut
@@ -38,6 +37,21 @@
         user = {
           name = "lingshin";
           email = "yokaringx@outlook.com";
+        };
+      };
+    };
+
+    bat = {
+      enable = true;
+      config = {
+        plain = true;
+        theme = "tokyonight_night";
+        italic-text = "always";
+      };
+      themes = {
+        tokyonight_night = {
+          src = pkgs.vimPlugins.tokyonight-nvim;
+          file = "extras/sublime/tokyonight_night.tmTheme";
         };
       };
     };
