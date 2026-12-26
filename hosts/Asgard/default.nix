@@ -11,6 +11,7 @@
     isHeadless = true;
   };
   services.forgejo.enable = true;
+  services.forgejo.appearance.enable = true;
   services.caddy.enable = true;
   services.qui.enable = true;
   programs.nix-ld.enable = true;
