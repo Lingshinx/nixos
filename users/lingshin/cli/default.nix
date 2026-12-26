@@ -12,7 +12,6 @@
     ripgrep # grep
     gomi # rm
     dust # du
-    delta # diff
     lazygit
   ];
 

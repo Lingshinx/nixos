@@ -1,6 +1,7 @@
 {config, ...}: {
-  programs.difftastic.jujutsu.enable = false;
-  programs.delta.enableJujutsuIntegration = false;
+  programs.difftastic.enable = true;
+  programs.difftastic.jujutsu.enable = true;
+  programs.delta.enable = true;
 
   programs.jujutsu.enable = true;
   programs.jujutsu.settings = {
@@ -8,7 +9,6 @@
     ui = {
       default-command = ["log" "--limit" "15"];
       merge-editor = ":builtin";
-      diff-formatter = "difftastic";
     };
 
     aliases.index-split = {
