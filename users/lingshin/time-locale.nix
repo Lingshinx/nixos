@@ -7,6 +7,8 @@
     fcitx5.addons = with pkgs.kdePackages; [
       fcitx5-chinese-addons
       fcitx5-configtool
+      pkgs.fcitx5-mozc
+      pkgs.fcitx5-gtk
     ];
   };
 }
