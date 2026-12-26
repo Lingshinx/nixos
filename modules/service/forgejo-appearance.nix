@@ -67,7 +67,7 @@ in {
         "d ${custom}/public/assets/fonts 0755 root root - -"
         "d ${custom}/public/assets/img 0755 root root - -"
       ]
-      ++ map (file: "L+ ${custom}/${file} - - - - ${themeFiles}/${file}") files
+      ++ map (file: "L+ ${custom}/${file} - - - - ${themeFiles}/share/forgejo-github-theme/${file}") files
       ++ lib.mapAttrsToList (name: path: "L+ ${custom}/public/assets/img/${name} - - - - ${path}") icons;
 
     systemd.services.forgejo.restartTriggers = [themeFiles] ++ iconPaths;
