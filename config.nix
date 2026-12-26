@@ -13,6 +13,11 @@ in
       paths = import utils/paths.nix;
       fs = import utils/fs.nix;
     };
+    packagesFromDirectoryRecursive = pkgs:
+      nixpkgs.lib.filesystem.packagesFromDirectoryRecursive {
+        inherit (pkgs) callPackage;
+        directory = ./pkgs;
+      };
     overlays = import ./overlays;
     supportedSystems = [
       "x86_64-linux"
@@ -25,14 +30,16 @@ in
           f (
             import nixpkgs {
               inherit system;
-              overlays = [overlays.default];
+              overlays = [
+                overlays.default
+              ];
             }
           )
       );
   in {
     devShells = forEachSystem (import ./dev-shell);
     inherit overlays;
-    legacyPackages = forEachSystem (pkgs: pkgs);
+    legacyPackages = forEachSystem packagesFromDirectoryRecursive;
     formatter = forEachSystem (pkgs: pkgs.alejandra);
     nixosConfigurations =
       nixpkgs.lib.filterAttrs (_: v: v.class == "nixos") self.colmenaHive.nodes;
