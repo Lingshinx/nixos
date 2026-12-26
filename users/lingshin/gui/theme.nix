@@ -13,7 +13,7 @@
     gtk2.force = true;
     gtk4.theme = config.gtk.theme;
     theme = {
-      name = "WhiteSur";
+      name = "WhiteSur-Light";
       package = pkgs.whitesur-gtk-theme;
     };
 
