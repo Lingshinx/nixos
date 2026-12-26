@@ -10,23 +10,13 @@
     eza # ls
     fd # find
     ripgrep # grep
-    choose # cut
     gomi # rm
     dust # du
     delta # diff
 
-    just # make
-    tldr # man
-
     jujutsu # git
 
-    jq
-    fastfetch
-
-    # tui
     lazygit
-
-    socat
   ];
 
   programs = {

@@ -3,5 +3,6 @@
     neovim-unwrapped
     github-cli
     tree-sitter
+    lazygit
   ];
 }
