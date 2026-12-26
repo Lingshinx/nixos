@@ -16,4 +16,5 @@
   services.logind.settings.Login = {
     HandleLidSwitchExternalPower = "ignore";
   };
+  deployment.tags = ["online"];
 }

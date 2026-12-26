@@ -16,4 +16,5 @@
   programs.dux-shell.enable = true;
   programs.dux-shell.systemd.enable = false;
   programs.nix-ld.enable = true;
+  deployment.tags = ["online"];
 }
