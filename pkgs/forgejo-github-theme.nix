@@ -4,7 +4,7 @@
   fetchurl,
   withAccessibility ? false,
   withExtras ? false,
-  withTemplates ? false,
+  withTemplates ? true,
 }: let
   version = "0.2.0";
   release = "https://github.com/whereareiam/forgejo-github-theme/releases/download/${version}";
