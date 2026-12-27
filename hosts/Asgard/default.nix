@@ -15,6 +15,7 @@
   services.forgejo.appearance.templates.enable = true;
   services.caddy.enable = true;
   services.qui.enable = true;
+  services.immich.enable = true;
   programs.nix-ld.enable = true;
   services.logind.settings.Login = {
     HandleLidSwitchExternalPower = "ignore";
