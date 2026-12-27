@@ -13,6 +13,9 @@
     gomi # rm
     dust # du
     lazygit
+
+    taskwarrior3
+    gitea-cli
   ];
 
   programs = {
