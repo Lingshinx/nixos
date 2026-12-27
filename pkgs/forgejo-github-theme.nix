@@ -46,8 +46,15 @@ in
         tar -xzf ${extras} -C "$custom/public/assets/css"
       ''}
       ${lib.optionalString withTemplates ''
-        mkdir -p "$out/share/forgejo-github-theme-templates"
-        tar -xzf ${templates} -C "$out/share/forgejo-github-theme-templates"
+        templateDir="$out/share/forgejo-github-theme-templates"
+        mkdir -p "$templateDir"
+        tar -xzf ${templates} -C "$templateDir"
+        templateDir17="$out/share/forgejo-github-theme-templates-forgejo17"
+        cp -R "$templateDir" "$templateDir17"
+        patch -d "$templateDir17" -p1 < ${./forgejo-github-theme-forgejo-17.patch}
+        # Forgejo 17 changed the diff metadata, pagination and file tree together.
+        # Use its built-in diff renderer inside the themed PR and commit pages.
+        rm "$templateDir17/templates/repo/diff/box.tmpl"
       ''}
       install -m 644 ${licenseFile} "$out/share/licenses/forgejo-github-theme/LICENSE"
       install -m 644 ${noticeFile} "$out/share/licenses/forgejo-github-theme/NOTICE"

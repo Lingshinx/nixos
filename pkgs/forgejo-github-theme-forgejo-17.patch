@@ -1,0 +1,70 @@
+--- a/templates/repo/commit_page.tmpl
++++ b/templates/repo/commit_page.tmpl
+@@ -180 +180 @@
+-						<div class="commit-files-changed">{{.Diff.NumFiles}} {{if eq .Diff.NumFiles 1}}file{{else}}files{{end}} changed</div>
++						<div class="commit-files-changed">{{.DiffMetadata.TotalNumberOfFiles}} {{if eq .DiffMetadata.TotalNumberOfFiles 1}}file{{else}}files{{end}} changed</div>
+--- a/templates/repo/header.tmpl
++++ b/templates/repo/header.tmpl
+@@ -31 +31 @@
+-						<span class="ui basic label repository-visibility-label not-mobile">{{ctx.Locale.Tr "settings.visibility.public"}}</span>
++						<span class="ui basic label repository-visibility-label not-mobile">{{ctx.Locale.Tr "filter.public"}}</span>
+--- a/templates/repo/mirror_badge.tmpl
++++ b/templates/repo/mirror_badge.tmpl
+@@ -4 +4 @@
+-	<summary class="ui basic label repository-visibility-label">{{if .Repository.IsPrivate}}{{ctx.Locale.Tr "repo.desc.private"}}{{else if .Repository.Owner.Visibility.IsPrivate}}{{ctx.Locale.Tr "repo.desc.internal"}}{{else}}{{ctx.Locale.Tr "settings.visibility.public"}}{{end}} mirror</summary>
++	<summary class="ui basic label repository-visibility-label">{{if .Repository.IsPrivate}}{{ctx.Locale.Tr "repo.desc.private"}}{{else if .Repository.Owner.Visibility.IsPrivate}}{{ctx.Locale.Tr "repo.desc.internal"}}{{else}}{{ctx.Locale.Tr "filter.public"}}{{end}} mirror</summary>
+--- a/templates/shared/user/profile_big_avatar.tmpl
++++ b/templates/shared/user/profile_big_avatar.tmpl
+@@ -47 +47 @@
+-			<a class="muted" href="{{.ContextUser.HomeLink}}?tab=followers">{{svg "octicon-people" 18 "tw-mr-1"}}{{ctx.Locale.TrN .NumFollowers "user.followers_one" "user.followers_few" .NumFollowers}}</a> · <a class="muted" href="{{.ContextUser.HomeLink}}?tab=following">{{ctx.Locale.TrN .NumFollowing "user.following_one" "user.following_few" .NumFollowing}}</a>
++			<a class="muted" href="{{.ContextUser.HomeLink}}?tab=followers">{{svg "octicon-people" 18 "tw-mr-1"}}{{ctx.Locale.TrPluralString .NumFollowers "counters.n_followers" .NumFollowers}}</a> · <a class="muted" href="{{.ContextUser.HomeLink}}?tab=following">{{ctx.Locale.TrPluralString .NumFollowing "counters.n_following" .NumFollowing}}</a>
+--- a/templates/user/profile_package_versions.tmpl
++++ b/templates/user/profile_package_versions.tmpl
+@@ -9,2 +9,2 @@
+-			<option value="created_asc"{{if eq .Sort "created_asc"}} selected="selected"{{end}}>{{ctx.Locale.Tr "repo.issues.filter_sort.oldest"}}</option>
+-			<option value="created_desc"{{if or (eq .Sort "") (eq .Sort "created_desc")}} selected="selected"{{end}}>{{ctx.Locale.Tr "repo.issues.filter_sort.latest"}}</option>
++			<option value="created_asc"{{if eq .Sort "created_asc"}} selected="selected"{{end}}>{{ctx.Locale.TrString "issues.search.sort.oldest"}}</option>
++			<option value="created_desc"{{if or (eq .Sort "") (eq .Sort "created_desc")}} selected="selected"{{end}}>{{ctx.Locale.TrString "issues.search.sort.latest"}}</option>
+--- a/templates/user/profile_people.tmpl
++++ b/templates/user/profile_people.tmpl
+@@ -4,2 +4,2 @@
+-		<a href="{{.ContextUser.HomeLink}}?tab=followers"{{if eq .TabName "followers"}} aria-current="page"{{end}}>{{svg "octicon-people" 16}}{{ctx.Locale.TrN .NumFollowers "user.followers_one" "user.followers_few" .NumFollowers}}</a>
+-		<a href="{{.ContextUser.HomeLink}}?tab=following"{{if eq .TabName "following"}} aria-current="page"{{end}}>{{ctx.Locale.TrN .NumFollowing "user.following_one" "user.following_few" .NumFollowing}}</a>
++		<a href="{{.ContextUser.HomeLink}}?tab=followers"{{if eq .TabName "followers"}} aria-current="page"{{end}}>{{svg "octicon-people" 16}}{{ctx.Locale.TrPluralString .NumFollowers "counters.n_followers" .NumFollowers}}</a>
++		<a href="{{.ContextUser.HomeLink}}?tab=following"{{if eq .TabName "following"}} aria-current="page"{{end}}>{{ctx.Locale.TrPluralString .NumFollowing "counters.n_following" .NumFollowing}}</a>
+--- a/templates/user/profile_projects.tmpl
++++ b/templates/user/profile_projects.tmpl
+@@ -36,3 +36,3 @@
+-			<a class="{{if eq .SortType "oldest"}}active {{end}}item" href="?q={{$.Keyword}}&sort=oldest&state={{$.State}}">{{ctx.Locale.Tr "repo.issues.filter_sort.oldest"}}</a>
+-			<a class="{{if eq .SortType "recentupdate"}}active {{end}}item" href="?q={{$.Keyword}}&sort=recentupdate&state={{$.State}}">{{ctx.Locale.Tr "repo.issues.filter_sort.recentupdate"}}</a>
+-			<a class="{{if eq .SortType "leastupdate"}}active {{end}}item" href="?q={{$.Keyword}}&sort=leastupdate&state={{$.State}}">{{ctx.Locale.Tr "repo.issues.filter_sort.leastupdate"}}</a>
++			<a class="{{if eq .SortType "oldest"}}active {{end}}item" href="?q={{$.Keyword}}&sort=oldest&state={{$.State}}">{{ctx.Locale.TrString "issues.search.sort.oldest"}}</a>
++			<a class="{{if eq .SortType "recentupdate"}}active {{end}}item" href="?q={{$.Keyword}}&sort=recentupdate&state={{$.State}}">{{ctx.Locale.TrString "issues.search.sort.recentupdate"}}</a>
++			<a class="{{if eq .SortType "leastupdate"}}active {{end}}item" href="?q={{$.Keyword}}&sort=leastupdate&state={{$.State}}">{{ctx.Locale.TrString "issues.search.sort.leastupdate"}}</a>
+--- a/templates/user/profile_repositories.tmpl
++++ b/templates/user/profile_repositories.tmpl
+@@ -21 +21 @@
+-									<span class="ui label">{{ctx.Locale.Tr "settings.visibility.public"}}</span>
++									<span class="ui label">{{ctx.Locale.Tr "filter.public"}}</span>
+--- a/templates/user/profile_repository_search.tmpl
++++ b/templates/user/profile_repository_search.tmpl
+@@ -40,2 +40,2 @@
+-				<label class="{{if eq .SortType "newest"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "newest"}}checked{{end}} value="newest"> {{ctx.Locale.Tr "repo.issues.filter_sort.latest"}}</label>
+-				<label class="{{if eq .SortType "oldest"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "oldest"}}checked{{end}} value="oldest"> {{ctx.Locale.Tr "repo.issues.filter_sort.oldest"}}</label>
++				<label class="{{if eq .SortType "newest"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "newest"}}checked{{end}} value="newest"> {{ctx.Locale.TrString "issues.search.sort.latest"}}</label>
++				<label class="{{if eq .SortType "oldest"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "oldest"}}checked{{end}} value="oldest"> {{ctx.Locale.TrString "issues.search.sort.oldest"}}</label>
+@@ -44,2 +44,2 @@
+-				<label class="{{if eq .SortType "recentupdate"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "recentupdate"}}checked{{end}} value="recentupdate"> {{ctx.Locale.Tr "repo.issues.filter_sort.recentupdate"}}</label>
+-				<label class="{{if eq .SortType "leastupdate"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "leastupdate"}}checked{{end}} value="leastupdate"> {{ctx.Locale.Tr "repo.issues.filter_sort.leastupdate"}}</label>
++				<label class="{{if eq .SortType "recentupdate"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "recentupdate"}}checked{{end}} value="recentupdate"> {{ctx.Locale.TrString "issues.search.sort.recentupdate"}}</label>
++				<label class="{{if eq .SortType "leastupdate"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "leastupdate"}}checked{{end}} value="leastupdate"> {{ctx.Locale.TrString "issues.search.sort.leastupdate"}}</label>
+@@ -47,2 +47,2 @@
+-					<label class="{{if eq .SortType "moststars"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "moststars"}}checked{{end}} value="moststars"> {{ctx.Locale.Tr "repo.issues.filter_sort.moststars"}}</label>
+-					<label class="{{if eq .SortType "feweststars"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "feweststars"}}checked{{end}} value="feweststars"> {{ctx.Locale.Tr "repo.issues.filter_sort.feweststars"}}</label>
++					<label class="{{if eq .SortType "moststars"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "moststars"}}checked{{end}} value="moststars"> {{ctx.Locale.TrString "search.sort.moststars"}}</label>
++					<label class="{{if eq .SortType "feweststars"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "feweststars"}}checked{{end}} value="feweststars"> {{ctx.Locale.TrString "search.sort.feweststars"}}</label>
+@@ -50,2 +50,2 @@
+-				<label class="{{if eq .SortType "mostforks"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "mostforks"}}checked{{end}} value="mostforks"> {{ctx.Locale.Tr "repo.issues.filter_sort.mostforks"}}</label>
+-				<label class="{{if eq .SortType "fewestforks"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "fewestforks"}}checked{{end}} value="fewestforks"> {{ctx.Locale.Tr "repo.issues.filter_sort.fewestforks"}}</label>
++				<label class="{{if eq .SortType "mostforks"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "mostforks"}}checked{{end}} value="mostforks"> {{ctx.Locale.TrString "search.sort.mostforks"}}</label>
++				<label class="{{if eq .SortType "fewestforks"}}active {{end}}item"><input hidden type="radio" name="sort" {{if eq .SortType "fewestforks"}}checked{{end}} value="fewestforks"> {{ctx.Locale.TrString "search.sort.fewestforks"}}</label>
