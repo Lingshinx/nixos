@@ -28,6 +28,10 @@
   };
   iconPaths = builtins.attrValues icons;
   templateBundle = "${themeFiles}/share/forgejo-github-theme-templates";
+  nativeTemplates = [
+    "templates/repo/commit_page.tmpl"
+    "templates/repo/diff/box.tmpl"
+  ];
   templateRules = pkgs.runCommand "forgejo-github-theme-tmpfiles" {} ''
     mkdir -p "$out/lib/tmpfiles.d"
     cd ${templateBundle}
@@ -40,7 +44,15 @@
         printf 'd "%s/%s" 0755 %s %s - -\n' ${lib.escapeShellArgs [custom]} "$dir" ${lib.escapeShellArgs [forgejo.user forgejo.group]}
       done
       find templates public -type f | sort | while IFS= read -r file; do
+        case "$file" in
+          ${lib.concatStringsSep "|" nativeTemplates}) continue ;;
+        esac
         printf 'L+ "%s/%s" - - - - %s/%s\n' ${lib.escapeShellArgs [custom]} "$file" ${templateBundle} "$file"
+      done
+      # Replace existing theme links with the selected Forgejo package's templates.
+      for file in ${lib.escapeShellArgs nativeTemplates}; do
+        test -f "${forgejo.package.data}/$file"
+        printf 'L+ "%s/%s" - - - - %s/%s\n' ${lib.escapeShellArgs [custom]} "$file" ${forgejo.package.data} "$file"
       done
     } > "$out/lib/tmpfiles.d/forgejo-github-theme.conf"
   '';
@@ -49,8 +61,8 @@ in {
     enable = mkEnableOption "the GitHub-inspired Forgejo theme and optional branding";
     templates.enable = mkEnableOption ''
       the GitHub theme's template overrides and their static assets for the
-      entire Forgejo instance. Requires appearance.enable. The unmodified
-      upstream bundle failed to render pull request diffs on Forgejo 17.0.3.
+      entire Forgejo instance. The commit page and diff box use native
+      templates from the selected Forgejo package. Requires appearance.enable.
       Deployment replaces matching paths in the Forgejo custom directory with
       symlinks. Back up existing overrides before enabling this option. When
       disabling it, remove the deployed symlinks to restore the built-in
