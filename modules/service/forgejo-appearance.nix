@@ -27,7 +27,7 @@
     "favicon.png" = cfg.faviconPng;
   };
   iconPaths = builtins.attrValues icons;
-  templateBundle = "${themeFiles}/share/forgejo-github-theme-templates-forgejo17";
+  templateBundle = "${themeFiles}/share/forgejo-github-theme-templates";
   templateRules = pkgs.runCommand "forgejo-github-theme-tmpfiles" {} ''
     mkdir -p "$out/lib/tmpfiles.d"
     cd ${templateBundle}
@@ -48,9 +48,9 @@ in {
   options.services.forgejo.appearance = {
     enable = mkEnableOption "the GitHub-inspired Forgejo theme and optional branding";
     templates.enable = mkEnableOption ''
-      the GitHub theme's service-wide template overrides and their static assets.
-      Requires appearance.enable and Forgejo 17.0.x starting at 17.0.3.
-      Diff rendering uses Forgejo's built-in diff template.
+      the GitHub theme's template overrides and their static assets for the
+      entire Forgejo instance. Requires appearance.enable. The unmodified
+      upstream bundle failed to render pull request diffs on Forgejo 17.0.3.
       Deployment replaces matching paths in the Forgejo custom directory with
       symlinks. Back up existing overrides before enabling this option. When
       disabling it, remove the deployed symlinks to restore the built-in
@@ -84,10 +84,6 @@ in {
         {
           assertion = cfg.enable;
           message = "services.forgejo.appearance.templates.enable requires services.forgejo.appearance.enable.";
-        }
-        {
-          assertion = lib.versionAtLeast forgejo.package.version "17.0.3" && lib.versionOlder forgejo.package.version "17.1";
-          message = "services.forgejo.appearance.templates.enable requires Forgejo >= 17.0.3 and < 17.1, but services.forgejo.package is ${forgejo.package.version}.";
         }
       ];
     })
