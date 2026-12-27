@@ -78,8 +78,8 @@ in {
     };
   };
 
-  config = lib.mkMerge [
-    (mkIf (cfg.templates.enable && forgejo.enable) {
+  config = mkIf forgejo.enable (lib.mkMerge [
+    (mkIf cfg.templates.enable {
       assertions = [
         {
           assertion = cfg.enable;
@@ -87,7 +87,7 @@ in {
         }
       ];
     })
-    (mkIf (cfg.enable && forgejo.enable) {
+    (mkIf cfg.enable {
       services.forgejo.settings.ui =
         {
           THEMES = lib.concatStringsSep "," (["forgejo-auto" "forgejo-light" "forgejo-dark"] ++ themes);
@@ -111,5 +111,5 @@ in {
       systemd.tmpfiles.packages = lib.optional cfg.templates.enable templateRules;
       systemd.services.forgejo.restartTriggers = [themeFiles] ++ iconPaths ++ lib.optional cfg.templates.enable templateRules;
     })
-  ];
+  ]);
 }
