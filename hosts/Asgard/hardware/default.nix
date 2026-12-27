@@ -9,6 +9,7 @@
 }: {
   imports = [
     ./disko.nix
+    ./graphic.nix
     "${modulesPath}/installer/scan/not-detected.nix"
   ];
 
