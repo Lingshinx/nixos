@@ -15,8 +15,6 @@
   ];
   themeFiles = pkgs.forgejo-github-theme;
   custom = forgejo.customDir;
-  escapeTmpfilesArgument = builtins.replaceStrings ["\\" "%" "\n"] ["\\x5c" "%%" "\\x0a"];
-  quoteTmpfilesPath = path: "'${builtins.replaceStrings ["'"] ["\\x27"] (escapeTmpfilesArgument path)}'";
   files =
     map (theme: "public/assets/css/theme-${theme}.css") themes
     ++ [
@@ -65,15 +63,15 @@ in {
 
     systemd.tmpfiles.rules =
       # Declare each parent so tmpfiles fixes its ownership before traversing it.
-      map (dir: "d ${quoteTmpfilesPath "${custom}/${dir}"} 0755 ${forgejo.user} ${forgejo.group} - -") [
+      map (dir: "d ${custom}/${dir} 0755 ${forgejo.user} ${forgejo.group} - -") [
         "public"
         "public/assets"
         "public/assets/css"
         "public/assets/fonts"
         "public/assets/img"
       ]
-      ++ map (file: "L+ ${quoteTmpfilesPath "${custom}/${file}"} - - - - ${escapeTmpfilesArgument "${themeFiles}/share/forgejo-github-theme/${file}"}") files
-      ++ lib.mapAttrsToList (name: path: "L+ ${quoteTmpfilesPath "${custom}/public/assets/img/${name}"} - - - - ${escapeTmpfilesArgument "${path}"}") icons;
+      ++ map (file: "L+ ${custom}/${file} - - - - ${themeFiles}/share/forgejo-github-theme/${file}") files
+      ++ lib.mapAttrsToList (name: path: "L+ ${custom}/public/assets/img/${name} - - - - ${path}") icons;
 
     systemd.services.forgejo.restartTriggers = [themeFiles] ++ iconPaths;
   };
