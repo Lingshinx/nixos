@@ -62,13 +62,16 @@ in {
       };
 
     systemd.tmpfiles.rules =
-      [
-        "d ${custom}/public/assets/css 0755 root root - -"
-        "d ${custom}/public/assets/fonts 0755 root root - -"
-        "d ${custom}/public/assets/img 0755 root root - -"
+      # Declare each parent so tmpfiles fixes its ownership before traversing it.
+      map (dir: "d '${custom}/${dir}' 0755 ${forgejo.user} ${forgejo.group} - -") [
+        "public"
+        "public/assets"
+        "public/assets/css"
+        "public/assets/fonts"
+        "public/assets/img"
       ]
-      ++ map (file: "L+ ${custom}/${file} - - - - ${themeFiles}/share/forgejo-github-theme/${file}") files
-      ++ lib.mapAttrsToList (name: path: "L+ ${custom}/public/assets/img/${name} - - - - ${path}") icons;
+      ++ map (file: "L+ '${custom}/${file}' - - - - ${themeFiles}/share/forgejo-github-theme/${file}") files
+      ++ lib.mapAttrsToList (name: path: "L+ '${custom}/public/assets/img/${name}' - - - - ${path}") icons;
 
     systemd.services.forgejo.restartTriggers = [themeFiles] ++ iconPaths;
   };
