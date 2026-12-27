@@ -88,6 +88,7 @@ in {
       ];
     })
     (mkIf cfg.enable {
+      services.forgejo.package = lib.mkForce pkgs.forgejo;
       services.forgejo.settings.ui =
         {
           THEMES = lib.concatStringsSep "," (["forgejo-auto" "forgejo-light" "forgejo-dark"] ++ themes);
