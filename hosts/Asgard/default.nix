@@ -1,4 +1,4 @@
-{
+{myLib, ...}: {
   imports = [
     ./hardware
     (import ../template.nix ./home)
@@ -11,8 +11,11 @@
     isHeadless = true;
   };
   services.forgejo.enable = true;
-  services.forgejo.appearance.enable = true;
-  services.forgejo.appearance.templates.enable = true;
+  services.forgejo.appearance = {
+    enable = true;
+    logo = myLib.paths.assets "forgejo-lingshin.png";
+    templates.enable = true;
+  };
   services.caddy.enable = true;
   services.qui.enable = true;
   services.immich.enable = true;
