@@ -6,26 +6,25 @@
   withExtras ? false,
   withTemplates ? true,
 }: let
-  version = "0.2.0";
+  version = "2.0.2";
   release = "https://github.com/whereareiam/forgejo-github-theme/releases/download/${version}";
-  sourceRev = "bf44cc21574c344f66088a53d2bd6215fa3bade7";
+  sourceRev = "a4e01d56d9787ddcf30def2de4230ee5d494f6ed";
   fetchBundle = name: hash:
     fetchurl {
       url = "${release}/theme-github-${name}.tar.gz";
       inherit hash;
     };
-  base = fetchBundle "base" "sha256-VkK7rNKQ8WnH1Fv6IUn9cVNkwXxnkYpD3KjeQeFbUlE=";
-  fonts = fetchBundle "fonts" "sha256-bmrEQoJJCkHPNVPeXmry1GdxpCFb1sW1KszIKoYBqeA=";
-  accessibility = fetchBundle "accessibility" "sha256-CANA8wDogF0OpkhK3an3A8gBGEy9hWKCNunSt3yglRI=";
-  extras = fetchBundle "extras" "sha256-2ux/UtQMsbj2eN/Tvyy2pgdhEK6glRG1STnzrrvNDik=";
-  templates = fetchBundle "templates" "sha256-8OGw6Madutf5zVeRyT3t0EkmdqO9Z7P7WkSdk8uMyk0=";
+  base = fetchBundle "base" "sha256-X2TzZSATqZOUGfp5CMy0Um+he8gi4qiMUn6me4mIeJY=";
+  accessibility = fetchBundle "accessibility" "sha256-yLiTGuAVqK+i2iUSPidekbVbM0k6Ljs+qjX3ORZ092A=";
+  extras = fetchBundle "extras" "sha256-zGQRJrBlDtJ5VzC3oKPPbeJR47WDjTc4ZUStzNSuJXg=";
+  templates = fetchBundle "templates" "sha256-+68AtlD5QoQgGJ7N2JHuGtwRAD1qnGTF30F8UA7dzuY=";
   licenseFile = fetchurl {
     url = "https://raw.githubusercontent.com/whereareiam/forgejo-github-theme/${sourceRev}/LICENSE";
     hash = "sha256-xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ=";
   };
   noticeFile = fetchurl {
     url = "https://raw.githubusercontent.com/whereareiam/forgejo-github-theme/${sourceRev}/NOTICE";
-    hash = "sha256-98ynqjSNU5ksdaHIyXJeQ09QSKMT2lQMlHjZdrmoa18=";
+    hash = "sha256-9KmzHATWDEus72kyh10oxNJ/Uz6359r67MkzHpAT+20=";
   };
 in
   stdenvNoCC.mkDerivation {
@@ -38,7 +37,6 @@ in
       custom="$out/share/forgejo-github-theme"
       mkdir -p "$custom/public/assets/css" "$out/share/licenses/forgejo-github-theme"
       tar -xzf ${base} -C "$custom/public/assets/css"
-      tar -xzf ${fonts} -C "$custom/public"
       ${lib.optionalString withAccessibility ''
         tar -xzf ${accessibility} -C "$custom/public/assets/css"
       ''}
@@ -57,7 +55,7 @@ in
     meta = {
       description = "GitHub-inspired themes for Forgejo";
       homepage = "https://github.com/whereareiam/forgejo-github-theme";
-      license = [lib.licenses.asl20 lib.licenses.ofl];
+      license = [lib.licenses.asl20] ++ lib.optional withTemplates lib.licenses.mit;
       platforms = lib.platforms.all;
     };
   }

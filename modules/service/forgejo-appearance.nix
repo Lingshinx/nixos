@@ -15,44 +15,41 @@
   ];
   themeFiles = pkgs.forgejo-github-theme;
   custom = forgejo.customDir;
-  files =
-    map (theme: "public/assets/css/theme-${theme}.css") themes
-    ++ [
-      "public/assets/fonts/MonaSansVF-v2.0.27.woff2"
-      "public/assets/fonts/MonaSans-OFL.txt"
-    ];
+  files = map (theme: "public/assets/css/theme-${theme}.css") themes;
   icons = lib.filterAttrs (_: value: value != null) {
     "logo.svg" = cfg.logo;
     "favicon.svg" = cfg.faviconSvg;
     "favicon.png" = cfg.faviconPng;
   };
   iconPaths = builtins.attrValues icons;
-  templateBundle = "${themeFiles}/share/forgejo-github-theme-templates";
-  nativeTemplates = [
-    "templates/repo/commit_page.tmpl"
-    "templates/repo/diff/box.tmpl"
+  # Paths deployed by main's 0.2.0 package and retired in 2.0.2.
+  retiredAssets = [
+    "public/assets/fonts/MonaSansVF-v2.0.27.woff2"
+    "public/assets/fonts/MonaSans-OFL.txt"
   ];
+  retiredTemplateAssets = [
+    "public/assets/css/profile-subpages.css"
+    "public/assets/css/pull-commits.css"
+    "public/assets/css/user-profile.css"
+    "public/assets/js/issue-list.js"
+    "public/assets/js/repository-labels.js"
+    "templates/user/dashboard/navbar.tmpl"
+    "templates/user/profile_repositories.tmpl"
+  ];
+  templateBundle = "${themeFiles}/share/forgejo-github-theme-templates";
   templateRules = pkgs.runCommand "forgejo-github-theme-tmpfiles" {} ''
     mkdir -p "$out/lib/tmpfiles.d"
     cd ${templateBundle}
     {
-      # public, public/assets and public/assets/css are already declared below.
+      # Skip the directories already declared by the base rules.
       find templates public -type d | sort | while IFS= read -r dir; do
         case "$dir" in
-          public|public/assets|public/assets/css) continue ;;
+          public|public/assets|public/assets/css|public/assets/img) continue ;;
         esac
         printf 'd "%s/%s" 0755 %s %s - -\n' ${lib.escapeShellArgs [custom]} "$dir" ${lib.escapeShellArgs [forgejo.user forgejo.group]}
       done
       find templates public -type f | sort | while IFS= read -r file; do
-        case "$file" in
-          ${lib.concatStringsSep "|" nativeTemplates}) continue ;;
-        esac
         printf 'L+ "%s/%s" - - - - %s/%s\n' ${lib.escapeShellArgs [custom]} "$file" ${templateBundle} "$file"
-      done
-      # Replace existing theme links with the selected Forgejo package's templates.
-      for file in ${lib.escapeShellArgs nativeTemplates}; do
-        test -f "${forgejo.package.data}/$file"
-        printf 'L+ "%s/%s" - - - - %s/%s\n' ${lib.escapeShellArgs [custom]} "$file" ${forgejo.package.data} "$file"
       done
     } > "$out/lib/tmpfiles.d/forgejo-github-theme.conf"
   '';
@@ -61,12 +58,14 @@ in {
     enable = mkEnableOption "the GitHub-inspired Forgejo theme and optional branding";
     templates.enable = mkEnableOption ''
       the GitHub theme's template overrides and their static assets for the
-      entire Forgejo instance. The commit page and diff box use native
-      templates from the selected Forgejo package. Requires appearance.enable.
+      entire Forgejo instance. Requires appearance.enable.
       Deployment replaces matching paths in the Forgejo custom directory with
-      symlinks. Back up existing overrides before enabling this option. When
-      disabling it, remove the deployed symlinks to restore the built-in
-      templates or restore your own overrides from backup
+      symlinks, including paths newly added by an upstream theme release. Back
+      up existing overrides before enabling this option or upgrading the theme.
+      When disabling it, remove the deployed symlinks to restore the built-in
+      templates or restore your own overrides from backup. When rolling back
+      to an older system generation, manually remove links for assets shipped
+      only by the newer theme before restarting Forgejo.
     '';
     defaultTheme = mkOption {
       type = types.nullOr (types.enum themes);
@@ -115,14 +114,38 @@ in {
           "public"
           "public/assets"
           "public/assets/css"
-          "public/assets/fonts"
           "public/assets/img"
         ]
         ++ map (file: "L+ ${custom}/${file} - - - - ${themeFiles}/share/forgejo-github-theme/${file}") files
         ++ lib.mapAttrsToList (name: path: "L+ ${custom}/public/assets/img/${name} - - - - ${path}") icons;
 
       systemd.tmpfiles.packages = lib.optional cfg.templates.enable templateRules;
-      systemd.services.forgejo.restartTriggers = [themeFiles] ++ iconPaths ++ lib.optional cfg.templates.enable templateRules;
+      systemd.services.forgejo = {
+        restartTriggers = [themeFiles] ++ iconPaths ++ lib.optional cfg.templates.enable templateRules;
+        preStart = lib.mkBefore ''
+          # Leave local overrides alone and match the original link target exactly.
+          removeRetiredThemeLinks() {
+            local bundle="$1" file path parent target package
+            shift
+            for file in "$@"; do
+              path=${lib.escapeShellArg custom}/"$file"
+              parent="''${path%/*}"
+              [ "$(realpath -e -- "$parent" 2>/dev/null)" = "$parent" ] || continue
+              target=$(readlink -- "$path") || continue
+              package="''${target#${builtins.storeDir}/}"
+              package="''${package%%/*}"
+              case "$package" in
+                *-forgejo-github-theme-0.2.0)
+                  [ "$target" = "${builtins.storeDir}/$package/share/$bundle/$file" ] || continue
+                  rm -f -- "$path" || printf 'Could not remove retired theme link: %s\n' "$path" >&2
+                  ;;
+              esac
+            done
+          }
+          removeRetiredThemeLinks forgejo-github-theme ${lib.escapeShellArgs retiredAssets}
+          removeRetiredThemeLinks forgejo-github-theme-templates ${lib.escapeShellArgs retiredTemplateAssets}
+        '';
+      };
     })
   ]);
 }
