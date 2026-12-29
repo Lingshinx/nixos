@@ -21,6 +21,7 @@
   services.immich.enable = true;
   services.filebrowser-quantum.enable = true;
   services.chronoframe.enable = true;
+  services.dae.enable = true;
   programs.nix-ld.enable = true;
   services.logind.settings.Login = {
     HandleLidSwitchExternalPower = "ignore";
