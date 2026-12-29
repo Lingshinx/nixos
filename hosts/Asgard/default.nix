@@ -1,4 +1,4 @@
-{myLib, pkgs, ...}: {
+{myLib, ...}: {
   imports = [
     ./hardware
     (import ../template.nix ./home)
@@ -13,13 +13,7 @@
   services.forgejo.enable = true;
   services.forgejo.appearance = {
     enable = true;
-    logo = pkgs.runCommand "forgejo-lingshin.svg" {} ''
-      {
-        printf '%s' '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><image width="1024" height="1024" href="data:image/png;base64,'
-        base64 -w0 ${myLib.paths.assets "forgejo-lingshin.png"}
-        printf '%s\n' '"/></svg>'
-      } > "$out"
-    '';
+    logo = myLib.paths.assets "forgejo-lingshin.png";
     templates.enable = true;
   };
   services.caddy.enable = true;
