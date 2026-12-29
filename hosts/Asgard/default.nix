@@ -1,4 +1,4 @@
-{myLib, ...}: {
+{
   imports = [
     ./hardware
     (import ../template.nix ./home)
@@ -13,7 +13,7 @@
   services.forgejo.enable = true;
   services.forgejo.appearance = {
     enable = true;
-    logo = myLib.paths.assets "forgejo-lingshin.png";
+    # logo = myLib.paths.assets "forgejo-lingshin.png";
     templates.enable = true;
   };
   services.caddy.enable = true;
