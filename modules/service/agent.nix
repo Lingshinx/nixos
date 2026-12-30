@@ -7,7 +7,9 @@
   inherit
     (lib)
     mkEnableOption
+    mkDefault
     mkOption
+    mkMerge
     types
     mapAttrs
     filterAttrs
@@ -18,10 +20,11 @@
     (types)
     listOf
     str
+    attrs
     attrsOf
     submodule
     ;
-  enabledAgents = filterAttrs (_: cfg: cfg.enable) config.features.agents;
+  enabledAgents = filterAttrs (_: agent: agent.enable) config.features.agents;
 in {
   options.features.agents = mkOption {
     default = {};
@@ -41,6 +44,11 @@ in {
               default = [];
               description = "extra members in agent groups";
             };
+            user = mkOption {
+              type = attrs;
+              default = {};
+              description = "user option mapped to users.users.<name>";
+            };
           };
         }
       )
@@ -51,15 +59,19 @@ in {
     users.users =
       enabledAgents
       |> mapAttrs (
-        name: cfg: {
-          isSystemUser = true;
-          shell = pkgs.bashInteractive;
-          group = "agent";
-          inherit (cfg) home;
-          homeMode = "2770";
-          createHome = true;
-          linger = true;
-        }
+        name: cfg:
+          mkMerge [
+            {
+              isSystemUser = true;
+              shell = mkDefault pkgs.bashInteractive;
+              group = "agent";
+              inherit (cfg) home;
+              homeMode = mkDefault "2770";
+              createHome = true;
+              linger = true;
+            }
+            cfg.user
+          ]
       );
 
     users.groups.agent.members = enabledAgents |> mapAttrsToList (_: cfg: cfg.ministers) |> concatLists;
