@@ -17,6 +17,7 @@
     gitea-cli
   ];
 
+  services.pueue.enable = true;
   programs = {
     git = {
       enable = true;
