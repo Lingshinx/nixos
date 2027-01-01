@@ -1,8 +1,9 @@
-{
+{pkgs, ...}: {
   services.qbittorrent = {
+    package = pkgs.qbittorrent-enhanced-nox;
     serverConfig = {
       Preferences.WebUI = {
-        Address = "127.0.0.1";
+        Address = "0.0.0.0";
         LocalHostAuth = false;
       };
     };
